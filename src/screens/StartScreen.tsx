@@ -375,7 +375,7 @@ export default function StartScreen({ onStart }: Props) {
                 background: NN.pageBg, border: `1.5px solid ${NN.border}`,
                 borderRadius: 16, padding: '16px 20px',
               }}>
-                <span style={{ fontSize: 22, flexShrink: 0, width: 48, textAlign: 'center' }}>{row.emoji}</span>
+                <span style={{ fontSize: 22, flexShrink: 0, width: 72, textAlign: 'center' }}>{row.emoji}</span>
                 <div style={{ flex: 1 }}>
                   <p style={{ fontWeight: 700, fontSize: 14, color: NN.navy }}>{row.label}</p>
                   <p style={{ fontSize: 12, color: NN.textMuted, marginTop: 2 }}>{row.sub}</p>

@@ -5,6 +5,7 @@ import ScoreSummary from '../components/ScoreSummary';
 interface Props {
   result: GameResult;
   onRestart: () => void;
+  onHome: () => void;
 }
 
 const fmt = (n: number) =>
@@ -81,7 +82,7 @@ const SCORE_LABELS: Record<Branch, { label: string; sublabel: string }> = {
   'cant-close':   { label: 'Overbid',        sublabel: 'Won the war, lost the deal' },
 };
 
-export default function ResultScreen({ result, onRestart }: Props) {
+export default function ResultScreen({ result, onRestart, onHome }: Props) {
   const branch = getBranch(result);
   const cfg = BRANCH_CONFIG[branch];
   const scoreCfg = SCORE_LABELS[branch];
@@ -94,7 +95,11 @@ export default function ResultScreen({ result, onRestart }: Props) {
 
       {/* Nav header */}
       <div className="flex items-center px-4 py-3 bg-white border-b border-blue-100 shadow-sm">
-        <div className="flex items-center gap-2">
+        <button
+          onClick={onHome}
+          className="flex items-center gap-2 hover:opacity-75 transition-opacity duration-150 cursor-pointer"
+          style={{ background: 'none', border: 'none', padding: 0 }}
+        >
           <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
             <ellipse cx="18" cy="13" rx="10" ry="8" fill="#3b82f6" />
             <ellipse cx="10" cy="15" rx="6" ry="5" fill="#3b82f6" />
@@ -103,7 +108,7 @@ export default function ResultScreen({ result, onRestart }: Props) {
             <ellipse cx="14" cy="23" rx="7" ry="3" fill="#f59e0b" />
           </svg>
           <span className="text-[#1e3a5f] font-black text-base tracking-tight">Nest Navigate</span>
-        </div>
+        </button>
         <div className="ml-auto text-xs text-slate-400 font-semibold">The Offer — Results</div>
       </div>
 

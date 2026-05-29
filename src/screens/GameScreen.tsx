@@ -5,6 +5,7 @@ import { GAME_CONFIG } from '../config';
 
 interface Props {
   onEnd: (result: GameResult) => void;
+  onHome: () => void;
 }
 
 // NestNavigate brand tokens
@@ -35,7 +36,7 @@ const fmt = (n: number) =>
 const fontBody    = "'Onest', 'Roboto', system-ui, sans-serif";
 const fontPlayful = "'Quicksand', 'Onest', sans-serif";
 
-export default function GameScreen({ onEnd }: Props) {
+export default function GameScreen({ onEnd, onHome }: Props) {
   const engine   = useGameEngine(onEnd);
   const isEnding = engine.phase === 'ending';
 
@@ -87,7 +88,11 @@ export default function GameScreen({ onEnd }: Props) {
         className="flex-shrink-0 flex items-center px-5 z-20"
         style={{ height: 52, background: 'white', borderBottom: `1px solid ${NN.border}`, boxShadow: NN.shadowSm, borderRadius: '0 0 16px 16px' }}
       >
-        <div className="flex items-center gap-2">
+        <button
+          onClick={onHome}
+          className="flex items-center gap-2 hover:opacity-75 transition-opacity duration-150 cursor-pointer"
+          style={{ background: 'none', border: 'none', padding: 0 }}
+        >
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
             <ellipse cx="18" cy="13" rx="10" ry="8"  fill={NN.blue400} />
             <ellipse cx="10" cy="15" rx="6"  ry="5"  fill={NN.blue400} />
@@ -99,7 +104,7 @@ export default function GameScreen({ onEnd }: Props) {
                 style={{ fontFamily: fontPlayful, color: NN.navy, letterSpacing: '-0.02em' }}>
             Nest Navigate
           </span>
-        </div>
+        </button>
         <span className="absolute left-1/2 -translate-x-1/2 font-bold text-sm tracking-wide"
               style={{ color: NN.textBody }}>
           The Offer
@@ -296,24 +301,38 @@ export default function GameScreen({ onEnd }: Props) {
               </button>
             </div>
 
-            {/* Waive toggle */}
-            <button
-              onClick={engine.handleWaiveToggle}
-              disabled={isEnding}
-              className="w-full py-2.5 font-semibold transition-all duration-300 cursor-pointer disabled:opacity-40"
-              style={{
-                fontFamily: fontBody, fontSize: 11, borderRadius: 40,
-                ...(engine.appraisalWaived ? {
-                  background: NN.goldSoft, border: `1.5px solid rgba(245,166,35,0.5)`, color: NN.goldDark,
-                } : {
-                  background: NN.pageBg, border: `1.5px solid ${NN.border}`, color: NN.textMuted,
-                }),
-              }}
-            >
-              {engine.appraisalWaived
-                ? '⚠️  Gap Coverage: WAIVED — tap to reinstate'
-                : '🛡  Gap Coverage: Protected — tap to waive'}
-            </button>
+            {/* Waive toggle — visually equal to Raise / Walk Away */}
+            <div style={{ borderTop: `1px solid ${NN.border}`, paddingTop: 10, marginTop: 2 }}>
+              <span className="font-bold uppercase tracking-widest block mb-2"
+                    style={{ fontSize: 9, color: NN.textMuted, textAlign: 'center' }}>
+                Appraisal Gap Coverage
+              </span>
+              <button
+                onClick={engine.handleWaiveToggle}
+                disabled={isEnding}
+                className="w-full py-3 font-extrabold transition-all duration-200 cursor-pointer disabled:opacity-40 active:scale-95"
+                style={{
+                  fontFamily: fontPlayful, fontSize: 13, borderRadius: 40,
+                  ...(engine.appraisalWaived ? {
+                    background: 'rgba(229,90,75,0.09)',
+                    border: `2px solid rgba(229,90,75,0.45)`,
+                    color: NN.error,
+                    boxShadow: '0 0 0 3px rgba(229,90,75,0.1)',
+                  } : {
+                    background: 'rgba(60,196,124,0.1)',
+                    border: `2px solid rgba(60,196,124,0.55)`,
+                    color: '#166534',
+                    boxShadow: '0 0 0 3px rgba(60,196,124,0.08)',
+                  }),
+                }}
+              >
+                {engine.appraisalWaived ? '⚠️  WAIVED' : '🛡  PROTECTED'}
+                <br />
+                <span style={{ fontSize: 10, fontWeight: 600, opacity: 0.75 }}>
+                  {engine.appraisalWaived ? 'tap to reinstate protection' : 'tap to waive & compete harder'}
+                </span>
+              </button>
+            </div>
 
             {isEnding && (
               <p className="text-center font-semibold mt-2 animate-pulse"

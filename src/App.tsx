@@ -9,7 +9,7 @@ export default function App() {
   const [result, setResult] = useState<GameResult | null>(null);
 
   if (screen === 'start') return <StartScreen onStart={() => setScreen('game')} />;
-  if (screen === 'game') return <GameScreen onEnd={(r) => { setResult(r); setScreen('result'); }} />;
-  if (screen === 'result' && result) return <ResultScreen result={result} onRestart={() => setScreen('start')} />;
+  if (screen === 'game') return <GameScreen onEnd={(r) => { setResult(r); setScreen('result'); }} onHome={() => setScreen('start')} />;
+  if (screen === 'result' && result) return <ResultScreen result={result} onRestart={() => setScreen('start')} onHome={() => setScreen('start')} />;
   return null;
 }
