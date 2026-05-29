@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(npx playwright *)",
+      "Bash(PLAYWRIGHT_BROWSERS_PATH=/Users/abhi/Library/Caches/ms-playwright node -e ' *)",
+      "Read(//Users/abhi/**)",
+      "Read(//tmp/**)",
+      "Read(//private/tmp/**)",
+      "Bash(pkill -f \"vite --port 5174\")",
+      "Bash(pkill -f \"vite.*517\")",
+      "WebFetch(domain:nestnavigate.com)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5175)",
+      "Bash(pkill -f \"vite.*5175\")",
+      "Bash(curl -L https://nestnavigate.com/wp-content/uploads/2026/04/Nest-lp-hero.png -o /Users/abhi/Desktop/NestNavigate/public/house-bg.png --progress-bar)"
+    ]
+  }
+}
