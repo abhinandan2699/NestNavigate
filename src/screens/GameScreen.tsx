@@ -85,7 +85,7 @@ export default function GameScreen({ onEnd }: Props) {
       {/* ── Header ───────────────────────────────────────────────────────────── */}
       <header
         className="flex-shrink-0 flex items-center px-5 z-20"
-        style={{ height: 52, background: 'white', borderBottom: `1px solid ${NN.border}`, boxShadow: NN.shadowSm }}
+        style={{ height: 52, background: 'white', borderBottom: `1px solid ${NN.border}`, boxShadow: NN.shadowSm, borderRadius: '0 0 16px 16px' }}
       >
         <div className="flex items-center gap-2">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
@@ -115,6 +115,9 @@ export default function GameScreen({ onEnd }: Props) {
             ? NN.blue100
             : isUrgent ? '#FFF0EF' : NN.blue100,
           borderBottom: `1px solid ${isUrgent ? 'rgba(229,90,75,0.3)' : NN.blue200}`,
+          borderRadius: '0 0 20px 20px',
+          boxShadow: '0 4px 16px rgba(25,33,65,0.07)',
+          margin: '0 12px',
         }}
       >
         {!engine.started ? (
@@ -166,11 +169,11 @@ export default function GameScreen({ onEnd }: Props) {
       </div>
 
       {/* ── MAIN ROW ──────────────────────────────────────────────────────────── */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden" style={{ padding: '0 10px', gap: 0 }}>
 
         {/* ── LEFT: LIVE OFFERS ──────────────────────────────────────────────── */}
         <div className="flex-shrink-0 flex flex-col overflow-hidden"
-             style={{ width: 200, background: 'white', borderRight: `1px solid ${NN.border}`, boxShadow: '2px 0 16px rgba(25,33,65,0.07)' }}>
+             style={{ width: 208, background: 'white', border: `1px solid ${NN.border}`, borderRadius: 24, boxShadow: '0 4px 24px rgba(25,33,65,0.09)', margin: '10px 0', overflow: 'hidden' }}>
           <div className="flex-shrink-0 flex items-center gap-2 px-4 py-3"
                style={{ borderBottom: `1px solid ${NN.border}` }}>
             <div className="w-2 h-2 rounded-full"
@@ -189,9 +192,9 @@ export default function GameScreen({ onEnd }: Props) {
 
           {/* Status strip */}
           <div className="flex-shrink-0 px-3 py-3" style={{ borderTop: `1px solid ${NN.border}` }}>
-            <div className="w-full py-2 rounded-2xl text-center font-bold"
+            <div className="w-full py-2 text-center font-bold"
                  style={{
-                   fontSize: 11,
+                   fontSize: 11, borderRadius: 999,
                    background: engine.activeRivalCount === 0 || engine.isLeading
                      ? NN.blue100 : 'rgba(229,90,75,0.07)',
                    color: engine.activeRivalCount === 0 || engine.isLeading ? NN.blue500 : NN.error,
@@ -204,7 +207,8 @@ export default function GameScreen({ onEnd }: Props) {
         </div>
 
         {/* ── CENTER: HOUSE IMAGE + CONTROL PANEL ───────────────────────────── */}
-        <div className={`flex-1 flex flex-col overflow-hidden ${shaking ? 'animate-game-shake' : ''}`}>
+        <div className={`flex-1 flex flex-col overflow-hidden ${shaking ? 'animate-game-shake' : ''}`}
+             style={{ margin: '10px 8px', borderRadius: 28, overflow: 'hidden', border: `1px solid ${NN.border}`, boxShadow: '0 4px 32px rgba(25,33,65,0.1)' }}>
 
           {/* House image */}
           <div
@@ -221,7 +225,7 @@ export default function GameScreen({ onEnd }: Props) {
           {/* Control panel */}
           <div
             className="flex-shrink-0 flex flex-col"
-            style={{ background: 'white', borderTop: `1px solid ${NN.border}`, padding: '12px 18px 12px', boxShadow: '0 -4px 20px rgba(25,33,65,0.07)' }}
+            style={{ background: 'white', borderTop: `1px solid ${NN.border}`, padding: '14px 20px 14px', boxShadow: '0 -6px 28px rgba(25,33,65,0.09)', borderRadius: '28px 28px 0 0' }}
           >
             {/* Offer row */}
             <div className="flex items-end gap-3 mb-3">
@@ -322,7 +326,7 @@ export default function GameScreen({ onEnd }: Props) {
 
         {/* ── RIGHT: BID HISTORY ──────────────────────────────────────────────── */}
         <div className="flex-shrink-0 flex flex-col overflow-hidden"
-             style={{ width: 200, background: 'white', borderLeft: `1px solid ${NN.border}`, boxShadow: '-2px 0 16px rgba(25,33,65,0.07)' }}>
+             style={{ width: 208, background: 'white', border: `1px solid ${NN.border}`, borderRadius: 24, boxShadow: '0 4px 24px rgba(25,33,65,0.09)', margin: '10px 0', overflow: 'hidden' }}>
           <div className="flex-shrink-0 flex items-center gap-2 px-4 py-3"
                style={{ borderBottom: `1px solid ${NN.border}` }}>
             <div className="w-2 h-2 rounded-full animate-pulse flex-shrink-0"
@@ -339,8 +343,8 @@ export default function GameScreen({ onEnd }: Props) {
               </p>
             ) : (
               [...engine.feed].reverse().map(item => (
-                <div key={item.id} className="px-3 py-2 font-semibold leading-tight rounded-xl"
-                     style={{ fontSize: 10, ...feedItemStyle(item.type) }}>
+                <div key={item.id} className="px-3 py-2 font-semibold leading-tight"
+                     style={{ fontSize: 10, borderRadius: 14, ...feedItemStyle(item.type) }}>
                   {item.text}
                 </div>
               ))
@@ -406,7 +410,7 @@ function AnimatedLeaderboard({
               height:      CARD_H,
               // Springy animation when rank changes
               transition:  'top 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, border-color 0.3s ease, background 0.3s ease',
-              borderRadius: 16,
+              borderRadius: 22,
               padding:     '10px 12px',
               boxSizing:   'border-box',
               display:     'flex',
